@@ -34,13 +34,6 @@ body {
   line-height: 1.6;
   background-color: var(--bg-light);
   overflow-x: hidden;
-  max-width: 100%;
-}
-
-main {
-  overflow-x: hidden;
-  max-width: 100%;
-  position: relative;
 }
 
 .container {
@@ -280,7 +273,6 @@ main {
 }
 
 .hero-wave svg {
-  display: block;
   position: relative;
   display: block;
   width: 100%;
@@ -397,7 +389,6 @@ main {
     padding: 0 20px 50px;
   }
   .hero-wave svg {
-  display: block;
     height: 40px;
   }
   .hero h1 {
@@ -432,7 +423,6 @@ main {
     padding: 0 15px 40px;
   }
   .hero-wave svg {
-  display: block;
     height: 30px;
   }
   .hero h1 {
@@ -868,7 +858,6 @@ main {
 .stats-services {
   padding: 60px 0;
   background: var(--white);
-  overflow: hidden;
 }
 
 .stats-services-grid {
@@ -919,9 +908,18 @@ main {
 
 .calculator-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;   /* satu kolom: form di atas, hasil di bawah */
   gap: 30px;
   align-items: start;
+  width: 100%;
+}
+
+.calculator-form {
+  width: 100%;
+}
+
+.calculator-result {
+  width: 100%;
 }
 
 .calculator-form {
@@ -2477,47 +2475,5 @@ main {
   }
   .stat-label {
     font-size: 0.65rem !important;
-  }
-}
-/* ============================================================
-   FIX MOBILE OVERFLOW - TAMBAHAN
-   ============================================================ */
-@media (max-width: 768px) {
-  /* Cegah AOS zoom-in menyebabkan horizontal scroll */
-  .stat-service-card,
-  .calculator-wrapper,
-  .pickup-wrapper,
-  .maps-wrapper {
-    overflow: hidden;
-    max-width: 100%;
-  }
-
-  /* Pastikan semua section tidak overflow */
-  section {
-    overflow-x: hidden;
-    max-width: 100vw;
-  }
-
-  /* Fix hero layanan padding di mobile */
-  .hero[style] {
-    padding-top: 90px !important;
-    padding-bottom: 0 !important;
-  }
-
-  /* Stats grid mobile - pastikan tidak melar */
-  .stats-services-grid {
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 15px;
-  }
-}
-
-@media (max-width: 480px) {
-  .stats-services-grid {
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 10px;
-  }
-
-  .stat-service-card {
-    padding: 20px 10px;
   }
 }
