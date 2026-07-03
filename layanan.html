@@ -2,23 +2,16 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <!-- Meta viewport: agar responsif di HP dan tablet -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Layanan - Waste2Worth Medan</title>
-
-    <!-- Google Fonts: Poppins untuk tipografi utama -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome: library ikon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- AOS: animasi scroll -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <!-- CSS utama website -->
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- ============================================================
-         HEADER: navigasi tetap di atas halaman (fixed)
-         ============================================================ -->
+
+    <!-- HEADER -->
     <header class="header" id="header">
         <div class="nav-container">
             <div class="logo">
@@ -28,7 +21,6 @@
             <nav>
                 <ul class="nav-menu" id="navMenu">
                     <li><a href="index.html">Beranda</a></li>
-                    <!-- class="active" menandai halaman Layanan sedang aktif -->
                     <li><a href="layanan.html" class="active">Layanan</a></li>
                     <li><a href="riwayat.html">Riwayat</a></li>
                     <li><a href="edukasi.html">Edukasi</a></li>
@@ -44,10 +36,7 @@
         </div>
     </header>
 
-    <!-- ============================================================
-         MODAL LOGIN / REGISTER
-         Dikontrol oleh openModal(), closeModal(), switchAuthTab() di script.js
-         ============================================================ -->
+    <!-- MODAL LOGIN / REGISTER -->
     <div class="modal" id="authModal">
         <div class="modal-content">
             <span class="close-modal" onclick="closeModal()">&times;</span>
@@ -55,7 +44,6 @@
                 <button class="tab-auth active" onclick="switchAuthTab('login')">Masuk</button>
                 <button class="tab-auth" onclick="switchAuthTab('register')">Daftar</button>
             </div>
-            <!-- Form Login -->
             <form id="loginForm" class="auth-form active">
                 <h3>Selamat Datang Kembali</h3>
                 <p>Silakan masuk ke akun Anda</p>
@@ -63,7 +51,6 @@
                 <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••" required></div>
                 <button type="submit" class="btn-auth">Masuk</button>
             </form>
-            <!-- Form Register -->
             <form id="registerForm" class="auth-form">
                 <h3>Buat Akun Baru</h3>
                 <p>Bergabung dengan ribuan pengguna di Medan</p>
@@ -79,50 +66,43 @@
     <main>
 
         <!-- ============================================================
-             HERO LAYANAN: judul halaman + gelombang dekoratif
-             BUG FIX: ditambahkan <div class="container"> agar hero-content
-             tidak mepet ke tepi layar di tampilan mobile
+             HERO LAYANAN - SUDAH DIPERBAIKI STRUKTUR HTML NYA
              ============================================================ -->
         <section class="hero" style="padding: 100px 0 0;">
-            <!-- DIPERBAIKI: sebelumnya hero-content langsung di dalam .hero
-                 tanpa container → konten mepet di mobile -->
             <div class="container">
                 <div class="hero-content" data-aos="fade-up">
                     <span class="hero-subtitle">Layanan Kami</span>
                     <h1>Solusi <span class="highlight">Pengelolaan Sampah</span></h1>
                     <p>Dari Kalkulator Nilai hingga Penjemputan Langsung, semua ada di sini!</p>
                 </div>
-                <div class="hero-wave">
-                    <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-                        <path d="M0,0L46.2,16C92.3,32,184.6,64,276.9,74.7C369.2,85,461.5,75,553.8,58.7C646.2,43,738.5,21,830.8,26.7C923.1,32,1015.4,64,1107.7,74.7C1200,85,1200,85,1200,85L1200,120L1107.7,120C1015.4,120,923.1,120,830.8,120C738.5,120,646.2,120,553.8,120C461.5,120,369.2,120,276.9,120C184.6,120,92.3,120,46.2,120L0,120Z" class="wave-fill"></path>
-                    </svg>
-                </div>
+            </div>
+            <div class="hero-wave">
+                <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                    <path d="M0,0L46.2,16C92.3,32,184.6,64,276.9,74.7C369.2,85,461.5,75,553.8,58.7C646.2,43,738.5,21,830.8,26.7C923.1,32,1015.4,64,1107.7,74.7C1200,85,1200,85,1200,85L1200,120L1107.7,120C1015.4,120,923.1,120,830.8,120C738.5,120,646.2,120,553.8,120C461.5,120,369.2,120,276.9,120C184.6,120,92.3,120,46.2,120L0,120Z" class="wave-fill"></path>
+                </svg>
             </div>
         </section>
 
-        <!-- ============================================================
-             STATISTIK LAYANAN: 4 kartu angka pencapaian
-             (Ton terkelola, Bank mitra, Pengguna aktif, Penjemputan)
-             ============================================================ -->
+        <!-- STATISTIK LAYANAN -->
         <section class="stats-services">
             <div class="container">
                 <div class="stats-services-grid">
-                    <div class="stat-service-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="stat-service-card" data-aos="fade-up" data-aos-delay="100">
                         <i class="fas fa-trash-alt"></i>
                         <span class="stat-number">8.567</span>
                         <span class="stat-label">Ton Sampah Terkelola</span>
                     </div>
-                    <div class="stat-service-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="stat-service-card" data-aos="fade-up" data-aos-delay="200">
                         <i class="fas fa-map-marker-alt"></i>
                         <span class="stat-number">48</span>
                         <span class="stat-label">Bank Sampah Mitra</span>
                     </div>
-                    <div class="stat-service-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="stat-service-card" data-aos="fade-up" data-aos-delay="300">
                         <i class="fas fa-users"></i>
                         <span class="stat-number">15.234</span>
                         <span class="stat-label">Pengguna Aktif</span>
                     </div>
-                    <div class="stat-service-card" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="stat-service-card" data-aos="fade-up" data-aos-delay="400">
                         <i class="fas fa-truck"></i>
                         <span class="stat-number">12.345</span>
                         <span class="stat-label">Penjemputan Selesai</span>
@@ -131,11 +111,7 @@
             </div>
         </section>
 
-        <!-- ============================================================
-             KALKULATOR NILAI SAMPAH: interaktif, dikontrol hitungNilai() JS
-             Pilih: lokasi → jenis sampah → berat → klik Hitung
-             Hasil ditampilkan di div#calcResult yang awalnya display:none
-             ============================================================ -->
+        <!-- KALKULATOR NILAI SAMPAH -->
         <section class="calculator-section">
             <div class="container">
                 <div class="section-header" data-aos="fade-up">
@@ -143,14 +119,11 @@
                     <h2>Hitung <span class="highlight">Nilai Sampah</span></h2>
                     <p>Pilih lokasi dan jenis sampah untuk mengetahui estimasi harganya</p>
                 </div>
-
                 <div class="calculator-wrapper" data-aos="zoom-in" data-aos-delay="100">
                     <div class="calculator-grid">
-                        <!-- Form input kalkulator -->
                         <div class="calculator-form">
                             <div class="form-group">
                                 <label><i class="fas fa-map-marker-alt"></i> 📍 Lokasi Anda</label>
-                                <!-- id="locationSelect": dibaca oleh hitungNilai() -->
                                 <select id="locationSelect" class="form-control">
                                     <option value="medan-barat">Medan Barat</option>
                                     <option value="medan-timur">Medan Timur</option>
@@ -166,7 +139,6 @@
                             </div>
                             <div class="form-group">
                                 <label><i class="fas fa-trash-alt"></i> 🗑️ Jenis Sampah</label>
-                                <!-- id="wasteType": dibaca oleh hitungNilai() untuk cek harga -->
                                 <select id="wasteType" class="form-control">
                                     <option value="plastik">Botol Plastik PET</option>
                                     <option value="kardus">Kardus / Kertas</option>
@@ -178,26 +150,19 @@
                             </div>
                             <div class="form-group">
                                 <label><i class="fas fa-weight-hanging"></i> ⚖️ Berat (Kg)</label>
-                                <!-- id="weight": berat dalam kg, hitungNilai() = harga × berat -->
                                 <input type="number" id="weight" min="0" step="0.1" placeholder="Contoh: 2.5" class="form-control">
                             </div>
-                            <!-- onclick memanggil hitungNilai() dari script.js -->
                             <button type="button" class="btn btn-primary btn-block" onclick="hitungNilai()">
                                 <i class="fas fa-calculator"></i> HITUNG NILAI
                             </button>
                         </div>
-
-                        <!-- Area hasil kalkulasi: awalnya tersembunyi, muncul setelah hitung -->
                         <div class="calculator-result" id="calcResult" style="display: none;">
                             <div class="result-icon"><i class="fas fa-coins"></i></div>
                             <p class="result-label">Estimasi Nilai Anda:</p>
-                            <!-- span#resultValue diisi JS: total = harga × berat -->
                             <h3 class="result-value">Rp <span id="resultValue">0</span></h3>
-                            <!-- Rincian harga/kg dan berat yang dipakai -->
                             <div class="price-breakdown">
                                 <i class="fas fa-tag"></i> Harga: Rp <span id="pricePerKg">0</span>/kg × <span id="weightDisplay">0</span> kg
                             </div>
-                            <!-- Rekomendasi bank sampah terdekat berdasarkan lokasi -->
                             <div class="bank-recommendation" id="bankRecommend">
                                 <i class="fas fa-building"></i>
                                 <span id="bankName">Pilih lokasi terlebih dahulu</span>
@@ -209,10 +174,7 @@
             </div>
         </section>
 
-        <!-- ============================================================
-             DAFTAR HARGA SAMPAH: tabel referensi harga per kecamatan
-             Harga disamakan dengan data di priceData objek di script.js
-             ============================================================ -->
+        <!-- DAFTAR HARGA SAMPAH -->
         <section class="price-table-section">
             <div class="container">
                 <div class="section-header" data-aos="fade-up">
@@ -220,8 +182,6 @@
                     <h2>Daftar Harga <span class="highlight">Sampah Medan</span></h2>
                     <p>Harga per Kg - Berlaku Maret 2026</p>
                 </div>
-
-                <!-- overflow-x: auto agar tabel bisa di-scroll di mobile -->
                 <div class="price-table-wrapper" data-aos="fade-up" data-aos-delay="100">
                     <table class="price-table">
                         <thead>
@@ -235,7 +195,6 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <!-- Setiap baris sesuai dengan data priceData di script.js -->
                             <tr><td>Medan Barat</td><td>Rp 5.000</td><td>Rp 3.000</td><td>Rp 12.000</td><td>Rp 1.500</td><td>Rp 3.500</td></tr>
                             <tr><td>Medan Timur</td><td>Rp 4.800</td><td>Rp 2.800</td><td>Rp 11.500</td><td>Rp 1.400</td><td>Rp 3.300</td></tr>
                             <tr><td>Medan Sunggal</td><td>Rp 5.200</td><td>Rp 3.200</td><td>Rp 12.500</td><td>Rp 1.600</td><td>Rp 3.700</td></tr>
@@ -248,10 +207,7 @@
             </div>
         </section>
 
-        <!-- ============================================================
-             PETA BANK SAMPAH: Google Maps embed + daftar lokasi clickable
-             Setiap link membuka Google Maps dengan query lokasi spesifik
-             ============================================================ -->
+        <!-- PETA BANK SAMPAH -->
         <section class="maps-section">
             <div class="container">
                 <div class="section-header" data-aos="fade-up">
@@ -259,9 +215,7 @@
                     <h2>Peta <span class="highlight">Bank Sampah</span> Medan</h2>
                     <p>Temukan 48 bank sampah terdekat di kota Medan</p>
                 </div>
-
                 <div class="maps-wrapper" data-aos="fade-up" data-aos-delay="100">
-                    <!-- Kolom kiri: iframe Google Maps -->
                     <div class="maps-container" data-aos="zoom-in" data-aos-delay="200">
                         <iframe
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127630.3483387475!2d98.621104!3d3.585242!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3031312b2f7b9b1d%3A0x6b5c8a5e5e5e5e5e!2sMedan%2C%20Medan%20City%2C%20North%20Sumatra!5e0!3m2!1sen!2sid!4v1700000000000!5m2!1sen!2sid"
@@ -270,12 +224,9 @@
                             allowfullscreen="" loading="lazy">
                         </iframe>
                     </div>
-
-                    <!-- Kolom kanan: list bank sampah mitra -->
                     <div class="maps-list" data-aos="fade-left" data-aos-delay="300">
                         <h3><i class="fas fa-location-dot"></i> Bank Sampah Mitra</h3>
                         <ul>
-                            <!-- Setiap link membuka Google Maps di tab baru -->
                             <li>
                                 <a href="https://www.google.com/maps/search/?api=1&query=Jl.+Gajah+Mada+No.123+Medan" target="_blank" class="location-link">
                                     <i class="fas fa-map-pin"></i>
@@ -343,7 +294,6 @@
                                 </a>
                             </li>
                         </ul>
-                        <!-- Tombol buka di Google Maps / Waze -->
                         <div class="maps-buttons">
                             <a href="https://www.google.com/maps/search/bank+sampah+medan" target="_blank" class="btn-map">
                                 <i class="fab fa-google"></i> Cari di Google Maps
@@ -360,11 +310,7 @@
             </div>
         </section>
 
-        <!-- ============================================================
-             FORM PENJEMPUTAN SAMPAH
-             Akan disambungkan ke JavaScript di commit 7 (Dita) dan 8 (Olin)
-             id="pickupForm": event listener submit ditambahkan di script.js
-             ============================================================ -->
+        <!-- FORM PENJEMPUTAN SAMPAH -->
         <section class="pickup-section">
             <div class="container">
                 <div class="section-header" data-aos="fade-up">
@@ -372,37 +318,25 @@
                     <h2>Form <span class="highlight">Penjemputan</span></h2>
                     <p>Isi form berikut untuk memesan jemput sampah langsung ke rumah Anda</p>
                 </div>
-
                 <div class="pickup-wrapper" data-aos="zoom-in" data-aos-delay="100">
-                    <!-- id="pickupForm": submit handler ditangkap oleh handlePickupSubmit() di script.js -->
                     <form class="pickup-form" id="pickupForm">
-
-                        <!-- Baris 1: Nama + No HP -->
                         <div class="form-row">
                             <div class="form-group">
                                 <label><i class="fas fa-user"></i> Nama Lengkap <span class="highlight">*</span></label>
-                                <!-- id="pickupNama": diambil nilainya oleh handlePickupSubmit() -->
                                 <input type="text" id="pickupNama" placeholder="Nama Anda" required class="form-control">
                             </div>
                             <div class="form-group">
                                 <label><i class="fas fa-phone"></i> Nomor HP <span class="highlight">*</span></label>
-                                <!-- id="pickupPhone": divalidasi format 10-13 digit -->
                                 <input type="tel" id="pickupPhone" placeholder="0812-3456-7890" required class="form-control">
                             </div>
                         </div>
-
-                        <!-- Baris 2: Alamat lengkap (textarea) -->
                         <div class="form-group">
                             <label><i class="fas fa-map-marker-alt"></i> Alamat Lengkap <span class="highlight">*</span></label>
-                            <!-- id="pickupAlamat": minimal 10 karakter (divalidasi JS) -->
                             <textarea id="pickupAlamat" rows="3" placeholder="Jl. Gajah Mada No.123, Medan Barat" required class="form-control"></textarea>
                         </div>
-
-                        <!-- Baris 3: Kecamatan + Jenis Sampah (multiple select) -->
                         <div class="form-row">
                             <div class="form-group">
                                 <label><i class="fas fa-city"></i> Kecamatan <span class="highlight">*</span></label>
-                                <!-- id="pickupKecamatan": disimpan ke localStorage sebagai nama kecamatan -->
                                 <select id="pickupKecamatan" required class="form-control">
                                     <option value="">Pilih Kecamatan</option>
                                     <option>Medan Barat</option>
@@ -419,8 +353,6 @@
                             </div>
                             <div class="form-group">
                                 <label><i class="fas fa-trash-alt"></i> Jenis Sampah <span class="highlight">*</span></label>
-                                <!-- multiple: bisa pilih lebih dari 1 dengan Ctrl/Cmd -->
-                                <!-- id="pickupJenisSampah": dibaca getSelectedJenisSampah() → array -->
                                 <select id="pickupJenisSampah" multiple class="form-control">
                                     <option>Botol Plastik PET</option>
                                     <option>Kardus / Kertas</option>
@@ -432,18 +364,14 @@
                                 <small class="form-hint">*Tekan Ctrl (Windows) atau Cmd (Mac) untuk pilih lebih dari satu</small>
                             </div>
                         </div>
-
-                        <!-- Baris 4: Berat + Tanggal + Jam Jemput -->
                         <div class="form-row">
                             <div class="form-group">
                                 <label><i class="fas fa-weight-hanging"></i> Perkiraan Berat (Kg) <span class="highlight">*</span></label>
-                                <!-- min="5": validasi HTML minimal 5kg, JS juga memvalidasi -->
                                 <input type="number" id="pickupBerat" min="5" step="0.5" placeholder="Minimal 5 kg" required class="form-control">
                                 <small class="form-hint">*Minimal 5 kg untuk penjemputan gratis</small>
                             </div>
                             <div class="form-group">
                                 <label><i class="fas fa-calendar"></i> Tanggal Jemput <span class="highlight">*</span></label>
-                                <!-- JS memvalidasi tanggal harus >= hari ini -->
                                 <input type="date" id="pickupTanggal" required class="form-control">
                             </div>
                             <div class="form-group">
@@ -457,15 +385,10 @@
                                 </select>
                             </div>
                         </div>
-
-                        <!-- Baris 5: Catatan tambahan (opsional) -->
                         <div class="form-group">
                             <label><i class="fas fa-note-sticky"></i> Catatan Tambahan</label>
-                            <!-- Opsional: tidak ada required, tidak divalidasi JS -->
                             <textarea id="pickupCatatan" rows="2" placeholder="Contoh: Rumah warna hijau, dekat masjid" class="form-control"></textarea>
                         </div>
-
-                        <!-- Tombol submit: ditangkap oleh event listener di script.js -->
                         <button type="submit" class="btn btn-primary btn-block btn-submit">
                             <i class="fas fa-paper-plane"></i> KIRIM PESANAN
                         </button>
@@ -474,10 +397,7 @@
             </div>
         </section>
 
-        <!-- ============================================================
-             FAQ (Frequently Asked Questions): accordion buka-tutup
-             Fungsi toggleFaq() di script.js mengatur buka/tutup jawaban
-             ============================================================ -->
+        <!-- FAQ -->
         <section class="faq-section">
             <div class="container">
                 <div class="section-header" data-aos="fade-up">
@@ -485,13 +405,11 @@
                     <h2>Pertanyaan <span class="highlight">Umum</span></h2>
                 </div>
                 <div class="faq-grid">
-                    <!-- onclick="toggleFaq(this)" → 'this' = elemen .faq-question yang diklik -->
                     <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
                         <div class="faq-question" onclick="toggleFaq(this)">
                             <h3>📦 Apakah penjemputan sampah gratis?</h3>
                             <i class="fas fa-chevron-down"></i>
                         </div>
-                        <!-- Jawaban: tersembunyi (max-height:0), dibuka JS -->
                         <div class="faq-answer">Ya, penjemputan sampah GRATIS untuk minimal 5 kg sampah daur ulang.</div>
                     </div>
                     <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
@@ -519,9 +437,7 @@
             </div>
         </section>
 
-        <!-- ============================================================
-             CTA (Call-to-Action): kontak customer service
-             ============================================================ -->
+        <!-- CTA -->
         <section class="cta-light">
             <div class="container">
                 <div class="cta-light-content" data-aos="zoom-in">
@@ -537,9 +453,7 @@
 
     </main>
 
-    <!-- ============================================================
-         FOOTER: informasi kontak dan navigasi tambahan
-         ============================================================ -->
+    <!-- FOOTER -->
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
@@ -574,9 +488,7 @@
         </div>
     </footer>
 
-    <!-- Tombol kembali ke atas: muncul saat scroll > 300px -->
     <a href="#" class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></a>
-
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="js/script.js"></script>
 </body>

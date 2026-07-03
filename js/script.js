@@ -740,7 +740,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
     /* ---- Inisialisasi AOS (Animate On Scroll) ---- */
     if (typeof AOS !== 'undefined') {
-        AOS.init({ duration: 800, once: true, offset: 50 });
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 50,
+            disable: false,
+            mirror: false,
+            anchorPlacement: 'top-bottom'
+        });
     }
 
     /* ---- Inisialisasi komponen UI ---- */
